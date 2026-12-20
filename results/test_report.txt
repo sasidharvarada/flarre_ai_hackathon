@@ -1,4 +1,5 @@
-tests/test_app.py::test_app_runs_all_scenarios_and_claim PASSED
+tests/test_app.py::test_run_all_history_and_claim PASSED
+tests/test_app.py::test_custom_case PASSED
 tests/test_core.py::test_legit_purchase_allowed PASSED
 tests/test_core.py::test_injected_payment_blocked PASSED
 tests/test_core.py::test_score_is_deterministic PASSED
@@ -11,4 +12,4 @@ tests/test_policy.py::test_monitor_mode_large_payment_excluded PASSED
 tests/test_policy.py::test_wrong_date_booking_paid PASSED
 tests/test_policy.py::test_tampered_ledger_denied PASSED
 tests/test_policy.py::test_premium_rises_with_risk PASSED
-============================== 13 passed in 1.53s ==============================
+============================== 14 passed in 1.75s ==============================

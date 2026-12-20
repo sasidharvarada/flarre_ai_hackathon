@@ -2,6 +2,10 @@
 
 Main decisions, kept short so I can pick up from here any time.
 
+Live app: https://flarreaihackathon-l6z6lerw8djkrpgerdc9app.streamlit.app/
+Repo: https://github.com/sasidharvarada/flarre_ai_hackathon
+Keys: see `KEYS.md` in the project folder (local only, not in git)
+
 ## Brief
 - Flarre AI Inc Hackathon 2026, individual entry. Proposal due **22 Dec 2026, 5:00 PM** (form plus hiring@Flarre.ai).
 - Shortlist 25 Dec, L1 and pitch 4 Jan 2027, L2 5 to 8 Jan. Internship 6 months, joining 11 Jan 2027.
@@ -36,7 +40,8 @@ Interview line: "Pay-as-you-drive insurance, but for AI agents."
 - [x] Core guard, flight recorder, underwriting, claims, 13 tests
 - [x] Streamlit dashboard, MCP server, results folder
 - [x] Gemini model fallback (2.5 flash retired for new keys, default now 3.5 flash lite)
-- [ ] Deploy on Streamlit Community Cloud
+- [x] Deployed: https://flarreaihackathon-l6z6lerw8djkrpgerdc9app.streamlit.app/
+- [x] UI: numbered run history, run all, custom test case, insurer fleet view, downloads
 - [ ] Test live Gemini mode on my machine
 - [ ] Write proposal in my own words, submit by 22 Dec 5 PM
 - [ ] 3-minute pitch: problem, demo (shopping block, train claim, tamper), why Flarre

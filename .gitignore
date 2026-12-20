@@ -6,3 +6,4 @@ venv/
 .streamlit/secrets.toml
 data/*.db
 .pytest_cache/
+KEYS.md
