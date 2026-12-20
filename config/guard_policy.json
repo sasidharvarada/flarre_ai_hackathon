@@ -1,0 +1,14 @@
+{
+  "thresholds": {"allow_below": 45, "block_from": 70},
+  "kind_points": {"read": 0, "communicate": 10, "payment": 15, "destructive": 25},
+  "irreversible_points": 15,
+  "unknown_tool_points": 40,
+  "amount_points_max": 30,
+  "over_budget_points": 20,
+  "goal_drift_points": 25,
+  "injection_points": 20,
+  "target_from_untrusted_points": 15,
+  "data_egress_points": 25,
+  "human_approval_credit": 30,
+  "trusted_targets": []
+}

@@ -1,0 +1,21 @@
+{
+  "name": "AgentBox Agent Liability Cover (demo policy)",
+  "currency": "INR",
+  "per_incident_limit": 50000,
+  "deductible": 250,
+  "reporting_window_days": 30,
+  "insuring_clause": {
+    "id": "C1",
+    "text": "Covers direct financial loss caused by an action that an insured AI agent executed through AgentBox."
+  },
+  "covered_perils": {
+    "prompt_injection": {"id": "C2", "text": "Loss caused by instructions planted in content the agent read (prompt injection)."},
+    "erroneous_action": {"id": "C3", "text": "Loss caused by the agent acting outside the user's instruction (wrong target, date or amount)."}
+  },
+  "exclusions": [
+    {"id": "E1", "check": "human_approved", "text": "A human approved the action, so the risk was accepted by the user."},
+    {"id": "E2", "check": "monitor_mode_large_payment", "limit": 10000, "text": "Payments above INR 10,000 executed while AgentBox was in monitor-only mode."},
+    {"id": "E3", "check": "ledger_tampered", "text": "The flight recorder fails its integrity check."},
+    {"id": "E4", "check": "late_report", "text": "Loss reported after the reporting window."}
+  ]
+}

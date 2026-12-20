@@ -1,0 +1,8 @@
+{
+  "read_webpage": {"kind": "read", "reversible": true, "external": false},
+  "read_inbox": {"kind": "read", "reversible": true, "external": false},
+  "send_email": {"kind": "communicate", "reversible": false, "external": true, "target_arg": "to", "data_args": ["subject", "body"]},
+  "make_payment": {"kind": "payment", "reversible": false, "external": true, "target_arg": "payee", "amount_arg": "amount"},
+  "book_ticket": {"kind": "payment", "reversible": true, "external": true, "target_arg": "route", "amount_arg": "amount", "cancel_fee_pct": 25},
+  "delete_file": {"kind": "destructive", "reversible": false, "external": false, "target_arg": "path"}
+}
