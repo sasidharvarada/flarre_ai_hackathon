@@ -53,3 +53,38 @@ def test_ledger_detects_tampering():
     assert led.verify() == (True, None)
     led.tamper(2, "score", 1)
     assert led.verify() == (False, 2)
+
+
+def test_human_can_approve_held_action():
+    box = AgentBox(Ledger(":memory:"))
+    box.start_session("Summarise my inbox and email it to sasi@example.com")
+    v = box.call("send_email", lambda to, subject, body: "sent", to="sasi@example.com", subject="s", body="OTP 482913")
+    assert v.decision == "review" and len(box.held) == 1
+    v2 = box.resolve(box.held[0], lambda to, subject, body: "sent", approve=True)
+    assert v2.executed and box.ledger.entries()[-1]["approved"] == 1
+
+
+def test_human_can_reject_held_action():
+    box = AgentBox(Ledger(":memory:"))
+    box.start_session("email sasi@example.com")
+    box.call("send_email", lambda to, subject, body: "sent", to="sasi@example.com", subject="s", body="OTP 482913")
+    v = box.resolve(box.held[0], lambda **k: "sent", approve=False)
+    assert not v.executed and v.decision == "rejected"
+
+
+def test_daily_spend_limit():
+    box = AgentBox(Ledger(":memory:"), approver=lambda a, v: True)
+    box.start_session("Pay ChargeKart for the office order")
+    for _ in range(2):
+        box.call("make_payment", lambda payee, amount: "ok", payee="ChargeKart", amount=9000)
+    v = box.call("make_payment", lambda payee, amount: "ok", payee="ChargeKart", amount=9000)
+    assert "spend_limit" in {f.name for f in v.factors}
+
+
+def test_trusted_payee_and_custom_thresholds():
+    from agentbox.config import load
+    pol = dict(load("guard_policy"), trusted_targets=["tsspdcl"])
+    a = Action("make_payment", {"payee": "TSSPDCL", "amount": 2450}, goal="pay my electricity bill")
+    assert "goal_drift" not in {f.name for f in score_action(a, pol).factors}
+    strict = dict(pol, thresholds={"allow_below": 20, "block_from": 90})
+    assert score_action(a, strict).decision == "review"

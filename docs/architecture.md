@@ -26,9 +26,11 @@ flowchart LR
 | Target from untrusted content | +15 | payee or recipient came from a web page or email |
 | Prompt injection | +20 | injection patterns in content read just before, when the action is not anchored in the goal |
 | Data egress | +25 | OTP, card, Aadhaar, PAN or password leaving the system |
+| Daily spend limit | +20 | today's executed spend plus this amount goes over the limit |
 | Human approved | -30 | risk accepted by a person |
 
-Below 45: allow. 45 to 69: hold for a human. 70 and above: block. All weights live in `config/guard_policy.json`.
+Below 45: allow. 45 to 69: hold for a human (Approve or Reject, both logged). 70 and above: block.
+All weights live in `config/guard_policy.json`; thresholds, trusted payees and the daily limit can be changed per business in the app (Risk appetite).
 
 ## Premium
 

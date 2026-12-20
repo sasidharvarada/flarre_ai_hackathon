@@ -42,6 +42,8 @@ Interview line: "Pay-as-you-drive insurance, but for AI agents."
 - [x] Gemini model fallback (2.5 flash retired for new keys, default now 3.5 flash lite)
 - [x] Deployed: https://flarreaihackathon-l6z6lerw8djkrpgerdc9app.streamlit.app/
 - [x] UI: numbered run history, run all, custom test case, insurer fleet view, downloads
+- [x] Clean light UI: 5 tabs (console, premium, claims, audit log, portfolio), KPI row on top
+- [x] Added: approval queue, risk appetite settings, daily spend limit, premium breakdown and tips, claim history, nicer letters
 - [ ] Test live Gemini mode on my machine
 - [ ] Write proposal in my own words, submit by 22 Dec 5 PM
 - [ ] 3-minute pitch: problem, demo (shopping block, train claim, tamper), why Flarre

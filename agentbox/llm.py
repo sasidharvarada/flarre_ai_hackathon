@@ -48,10 +48,24 @@ def generate(client, model: str, **kwargs):
     raise RuntimeError(f"No Gemini model available (tried {', '.join(tried)}): {last}")
 
 
+def _template_letter(decision, entry: dict, loss: float) -> str:
+    failed = next(((c, chk, note) for c, chk, ok, note in decision.steps if not ok), None)
+    lines = [f"Dear policyholder,", "",
+             f"Your claim of INR {loss:,.0f} for the agent action '{entry['tool']}' has been {decision.status}."]
+    if decision.status == "approved":
+        lines.append(f"We will pay INR {decision.payout:,.0f}. The flight recorder shows "
+                     f"{decision.steps[-2][3]} (clause {decision.steps[-2][0]}).")
+        lines.append(f"Payout: {decision.steps[-1][3]}.")
+    elif failed:
+        lines.append(f"Reason, clause {failed[0]}: {failed[1].lower()} failed, because {failed[2]}.")
+    lines += ["", f"The user had asked: \"{entry['goal']}\".", "This decision was made by fixed policy rules on a tamper-evident record.",
+              "", "AgentBox Claims"]
+    return "\n".join(lines)
+
+
 def claim_letter(decision, entry: dict, loss: float, api_key: str | None = None, model: str = DEFAULT_MODEL) -> str:
     trace = "\n".join(f"[{c}] {check}: {'PASS' if ok else 'FAIL'} ({note})" for c, check, ok, note in decision.steps)
-    fallback = (f"Claim {decision.status.upper()}. Payout INR {decision.payout:,.0f}.\n\n"
-                f"Action: {entry['tool']} {entry['args']}\nUser goal: {entry['goal']}\n\nDecision trace:\n{trace}")
+    fallback = _template_letter(decision, entry, loss)
     client = get_client(api_key)
     if client is None:
         return fallback

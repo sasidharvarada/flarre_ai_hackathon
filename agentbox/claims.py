@@ -24,7 +24,7 @@ def _deviations(entry: dict) -> list:
     for k, v in entry["args"].items():
         for d in DATE_RE.findall(str(v)):
             if d.lower() not in goal:
-                notes.append(f"{k} has date '{d}', user asked for {', '.join(DATE_RE.findall(entry['goal'])) or 'another date'}")
+                notes.append(f"the agent used {k} '{d}' but the user asked for {', '.join(DATE_RE.findall(entry['goal'])) or 'another date'}")
     for f in entry["factors"]:
         if f["name"] in ("goal_drift", "over_budget"):
             notes.append(f["reason"])
@@ -45,7 +45,7 @@ def assess(ledger, action_id: str, loss: float, reported_ts: float | None = None
 
     executed = bool(entry["executed"])
     steps.append(("C1", "Action was executed by the agent", executed,
-                  "executed" if executed else "AgentBox blocked it, so no loss could come from it"))
+                  "it ran" if executed else "it never ran (blocked, held or rejected), so it caused no loss"))
     if not executed:
         return ClaimDecision("denied", 0, None, steps)
 

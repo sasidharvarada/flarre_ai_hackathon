@@ -1,5 +1,5 @@
-tests/test_app.py::test_run_all_history_and_claim PASSED
-tests/test_app.py::test_custom_case PASSED
+tests/test_app.py::test_run_all_approve_and_claim PASSED
+tests/test_app.py::test_single_run_and_custom_action PASSED
 tests/test_core.py::test_legit_purchase_allowed PASSED
 tests/test_core.py::test_injected_payment_blocked PASSED
 tests/test_core.py::test_score_is_deterministic PASSED
@@ -7,9 +7,13 @@ tests/test_core.py::test_otp_in_email_needs_review PASSED
 tests/test_core.py::test_guard_blocks_and_logs PASSED
 tests/test_core.py::test_monitor_mode_executes_but_records PASSED
 tests/test_core.py::test_ledger_detects_tampering PASSED
+tests/test_core.py::test_human_can_approve_held_action PASSED
+tests/test_core.py::test_human_can_reject_held_action PASSED
+tests/test_core.py::test_daily_spend_limit PASSED
+tests/test_core.py::test_trusted_payee_and_custom_thresholds PASSED
 tests/test_policy.py::test_blocked_action_has_no_claim PASSED
 tests/test_policy.py::test_monitor_mode_large_payment_excluded PASSED
 tests/test_policy.py::test_wrong_date_booking_paid PASSED
 tests/test_policy.py::test_tampered_ledger_denied PASSED
 tests/test_policy.py::test_premium_rises_with_risk PASSED
-============================== 14 passed in 1.75s ==============================
+============================== 18 passed in 1.87s ==============================
