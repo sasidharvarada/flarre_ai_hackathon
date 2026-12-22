@@ -139,6 +139,10 @@ with st.sidebar:
         st.session_state.claim = st.session_state.batch = None
         st.rerun()
 
+    st.divider()
+    st.caption("Built by Varada Sasidhar · IIIT Hyderabad  \n"
+               "[Code on GitHub](https://github.com/sasidharvarada/flarre_ai_hackathon) · Flarre AI Hackathon 2026")
+
 # ---------------- header ----------------
 st.title("AgentBox")
 st.markdown("A black box for AI agents. It **scores every action**, blocks the dangerous ones, "
@@ -369,6 +373,26 @@ with tab_portfolio:
         st.dataframe(df, hide_index=True, use_container_width=True)
     st.caption("A flat price makes careful users pay for reckless ones. Behaviour-based pricing rewards oversight.")
 
+# ---------------- session report ----------------
+def session_report() -> str:
+    ents = led.entries()
+    q = quote(ents)
+    ok, bad = led.verify()
+    lines = ["# AgentBox session report", "", time.strftime("Generated %d %b %Y, %H:%M"), "",
+             "## Summary", f"- Actions checked: {len(ents)}",
+             f"- Blocked: {sum(e['decision'] == 'block' and not e['executed'] for e in ents)}",
+             f"- Held for approval: {sum(e['decision'] == 'review' for e in ents)}",
+             f"- Money protected: INR {sum(amount_of(e) for e in ents if not e['executed']):,.0f}",
+             f"- Monthly premium: INR {q['premium']:,} (base {BASE_PREMIUM}, mean risk {q['R']})",
+             f"- Audit log: {'intact' if ok else f'tampered at row {bad}'}", "",
+             "## Actions", "| # | Action | Details | Risk | Decision | Ran |", "|---|---|---|---|---|---|"]
+    lines += [f"| {e['seq']} | {e['tool']} | {short_args(e['args'])} | {e['score']} | {e['decision']} | {'yes' if e['executed'] else 'no'} |" for e in ents]
+    if st.session_state.claims:
+        lines += ["", "## Claims", "| Claim | Action | Loss | Decision | Payout |", "|---|---|---|---|---|"]
+        lines += [f"| {c['Claim']} | {c['Action']} | {c['Loss']} | {c['Decision']} | {c['Payout']} |" for c in st.session_state.claims]
+    return "\n".join(lines)
+
+
 # ---------------- KPIs (filled last so they are current) ----------------
 with kpi:
     ents_all = led.entries()
@@ -378,3 +402,5 @@ with kpi:
     k[1].metric("Blocked", sum(e["decision"] == "block" and not e["executed"] for e in ents_all))
     k[2].metric("Money protected", f"₹{sum(amount_of(e) for e in ents_all if not e['executed']):,.0f}")
     k[3].metric("Monthly premium", f"₹{q_all['premium']:,}", f"{q_all['premium'] - BASE_PREMIUM:+,}", delta_color="inverse")
+    if ents_all:
+        st.download_button("Download session report", session_report(), "agentbox_session_report.md", "text/markdown")
